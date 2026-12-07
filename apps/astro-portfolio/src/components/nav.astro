@@ -1,4 +1,6 @@
 ---
+import { getCollection } from "astro:content";
+
 interface NavItem {
   label: string;
   href: string;
@@ -22,6 +24,16 @@ const navItems: NavItem[] = [
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21.7267 2.95694L16.2734 22.0432C16.1225 22.5716 15.7979 22.5956 15.5563 22.1126L11 13L1.9229 9.36919C1.41322 9.16532 1.41953 8.86022 1.95695 8.68108L21.0432 2.31901C21.5716 2.14285 21.8747 2.43866 21.7267 2.95694ZM19.0353 5.09647L6.81221 9.17085L12.4488 11.4255L15.4895 17.5068L19.0353 5.09647Z"></path></svg>`,
   },
 ];
+
+// 公開済みの記事が1本もないうちは、空のページへ誘導しないようリンクを出さない
+const publishedPosts = await getCollection("blog", ({ data }) => !data.draft);
+if (publishedPosts.length > 0) {
+  navItems.push({
+    label: "ブログ",
+    href: "/blog",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM6 7H12V13H6V7ZM8 9V11H10V9H8ZM14 7H18V9H14V7ZM14 11H18V13H14V11ZM6 15H18V17H6V15Z"></path></svg>`,
+  });
+}
 ---
 
 <div class="flex justify-center w-full">

@@ -16,8 +16,11 @@
       "@components/*": [
         "src/components/*"
       ],
-      "@vercel/analytics/astro": [
-        "node_modules/@vercel/analytics/dist/astro/component.ts"
+      "astro/loaders": [
+        "node_modules/astro/dist/content/loaders/index.d.ts"
+      ],
+      "astro/zod": [
+        "node_modules/astro/dist/zod.d.ts"
       ]
     },
     "jsx": "react-jsx",

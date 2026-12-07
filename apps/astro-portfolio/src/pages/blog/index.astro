@@ -1,0 +1,61 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import BlogHeader from "@/components/blog/BlogHeader.astro";
+import Footer from "@/components/footer.astro";
+
+// 下書きは本番ビルドに含めない（開発サーバーでは確認のため表示する）
+const posts = (
+  await getCollection("blog", ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true,
+  )
+).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "Asia/Tokyo",
+});
+---
+
+<Layout
+  title="ブログ"
+  description="Web制作とAI活用に関する記事を載せています。"
+  indexable
+>
+  <BlogHeader />
+  <main class="mx-auto max-w-3xl pb-16 text-[var(--white)]">
+    <h1 class="mb-8 text-3xl font-medium">ブログ</h1>
+    {
+      posts.length === 0 ? (
+        <p class="text-[var(--white-icon)]">記事は準備中です。</p>
+      ) : (
+        <ul class="space-y-6">
+          {posts.map((post) => (
+            <li>
+              <article class="rounded-xl border border-[var(--nav-border)] bg-[var(--component-bg)] p-5">
+                <time
+                  datetime={post.data.pubDate.toISOString()}
+                  class="text-sm text-[var(--white-icon)]"
+                >
+                  {dateFormatter.format(post.data.pubDate)}
+                </time>
+                <h2 class="mt-1 text-xl font-medium">
+                  <a href={`/blog/${post.id}`} class="hover:text-[var(--sec)]">
+                    {post.data.title}
+                  </a>
+                </h2>
+                <p class="mt-2 text-[var(--white-icon)]">{post.data.description}</p>
+                {post.data.ad && (
+                  <p class="mt-3 text-xs text-[var(--white-icon)]">PR</p>
+                )}
+              </article>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </main>
+  <Footer />
+</Layout>

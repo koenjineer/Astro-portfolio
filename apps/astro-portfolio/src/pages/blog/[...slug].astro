@@ -1,0 +1,122 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import BlogHeader from "@/components/blog/BlogHeader.astro";
+import PrNotice from "@/components/blog/PrNotice.astro";
+import Footer from "@/components/footer.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true,
+  );
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "Asia/Tokyo",
+});
+---
+
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  indexable
+>
+  <BlogHeader />
+  <main class="mx-auto max-w-3xl pb-16 text-[var(--white)]">
+    <article>
+      <header class="mb-8 space-y-4">
+        {post.data.ad && <PrNotice />}
+        <h1 class="text-3xl font-medium leading-tight">{post.data.title}</h1>
+        <p class="text-sm text-[var(--white-icon)]">
+          <time datetime={post.data.pubDate.toISOString()}>
+            {dateFormatter.format(post.data.pubDate)}
+          </time>
+          {
+            post.data.updatedDate && (
+              <>
+                {" "}（更新：
+                <time datetime={post.data.updatedDate.toISOString()}>
+                  {dateFormatter.format(post.data.updatedDate)}
+                </time>
+                ）
+              </>
+            )
+          }
+        </p>
+      </header>
+      <div class="blog-prose">
+        <Content />
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* 記事本文はMarkdownから生成されるため、:global で当てる */
+  .blog-prose {
+    line-height: 1.9;
+  }
+  .blog-prose :global(h2) {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .blog-prose :global(h3) {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .blog-prose :global(p),
+  .blog-prose :global(ul),
+  .blog-prose :global(ol),
+  .blog-prose :global(blockquote),
+  .blog-prose :global(pre) {
+    margin: 1rem 0;
+  }
+  .blog-prose :global(ul) {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+  .blog-prose :global(ol) {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .blog-prose :global(a) {
+    color: var(--sec);
+    text-decoration: underline;
+  }
+  .blog-prose :global(blockquote) {
+    border-left: 3px solid var(--nav-border);
+    padding-left: 1rem;
+    color: var(--white-icon);
+  }
+  .blog-prose :global(code) {
+    border-radius: 0.25rem;
+    background: var(--white-icon-tr);
+    padding: 0.1rem 0.35rem;
+    font-size: 0.9em;
+  }
+  .blog-prose :global(pre) {
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    background: var(--component-bg);
+    padding: 1rem;
+  }
+  .blog-prose :global(pre code) {
+    background: none;
+    padding: 0;
+  }
+  .blog-prose :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

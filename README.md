@@ -1,6 +1,6 @@
 # Hiroyuki Chuman | Portfolio
 
-[![Deploy Status](https://img.shields.io/badge/Deploy-Vercel-black?style=flat&logo=vercel)](https://astro-portfolio-sigma-seven.vercel.app)
+[![Deploy Status](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-F38020?style=flat&logo=cloudflarepages&logoColor=white)](https://hiroyuki-chuman.com)
 
 ![Portfolio Screenshot](apps/astro-portfolio/public/ogp.webp)
 
@@ -8,7 +8,7 @@
 
 ## 🔗 Demo
 
-[https://astro-portfolio-sigma-seven.vercel.app](https://astro-portfolio-sigma-seven.vercel.app)
+[https://hiroyuki-chuman.com](https://hiroyuki-chuman.com)
 
 ---
 
@@ -35,7 +35,7 @@ Webエンジニア・Hiroyuki Chumanのポートフォリオサイトです。
 
 ### Tools
 ![Figma](https://img.shields.io/badge/Figma-F24E1E?logo=figma&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
 
 ---

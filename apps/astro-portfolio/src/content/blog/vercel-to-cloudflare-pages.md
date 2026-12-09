@@ -3,7 +3,7 @@ title: VercelからCloudflare Pagesへ移行した記録：ドメイン・メー
 description: Astro製のポートフォリオをVercel Hobbyから Cloudflare Pagesへ移し、DNS・メール・アクセス計測まで入れ替えた実体験。詰まった点と判断の理由をまとめます。
 pubDate: 2026-12-10
 ad: false
-draft: true
+draft: false
 ---
 
 自分のポートフォリオサイトを、Vercel から Cloudflare Pages へ移しました。ついでにドメインのDNS、メール、アクセス計測まで入れ替えています。この記事では、実際にやった順番と、詰まった点、判断の理由を書きます。作業は Claude と一緒に進め、ログインや最終的な確認ボタンだけを自分で押す形にしました。

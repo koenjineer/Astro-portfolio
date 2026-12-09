@@ -10,6 +10,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     // true のとき、記事の冒頭に広告（PR）表記を出す。アフィリエイトリンクを含む記事は必ず true にする
+    tags: z.array(z.string()).default([]),
     ad: z.boolean().default(false),
     // 下書きは本番ビルドから除外する（ローカルの開発サーバーでは見える）
     draft: z.boolean().default(false),

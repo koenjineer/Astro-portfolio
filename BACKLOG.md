@@ -23,5 +23,4 @@
 
 ## 旧URLの取りこぼし確認
 
-- 過去のX投稿・Zenn記事の本文に旧URL（astro-portfolio-sigma-seven.vercel.app）が残っていないか確認する
-- koenjineer.github.io の中身を確認する
+- koenjineer.github.io の中身に旧URL（astro-portfolio-sigma-seven.vercel.app）が残っていないか確認する

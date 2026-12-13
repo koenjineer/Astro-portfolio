@@ -132,7 +132,7 @@ pnpm dev
 
 ## 📬 Contact
 
-- X: [@hiro_engineerJp](https://x.com/hiro_engineerJp)
+- X: [@chuhi_web](https://x.com/chuhi_web)
 - Zenn: [zenn.dev/koenjineer](https://zenn.dev/koenjineer)
 - Email: contact@hiroyuki-chuman.com
 
